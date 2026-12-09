@@ -1,0 +1,28 @@
+const image = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=600&q=85`
+
+export const products = [
+  { id: 'bananas', name: 'Fresh Bananas', detail: '6 pcs · approx. 700 g', price: 42, originalPrice: 55, category: 'fruits', emoji: '🍌', image: image('photo-1571771894821-ce9b6c11b08e'), tag: 'Bestseller' },
+  { id: 'apples', name: 'Royal Gala Apples', detail: '4 pcs · approx. 500 g', price: 129, originalPrice: 160, category: 'fruits', emoji: '🍎', image: image('photo-1568702846914-96b305d2aaeb') },
+  { id: 'oranges', name: 'Nagpur Oranges', detail: '4 pcs · approx. 600 g', price: 69, originalPrice: 85, category: 'fruits', emoji: '🍊', image: image('photo-1547514701-42782101795e') },
+  { id: 'grapes', name: 'Green Grapes', detail: '500 g · seedless', price: 89, originalPrice: 110, category: 'fruits', emoji: '🍇', image: image('photo-1537640538966-79f369143f8f') },
+  { id: 'tomatoes', name: 'Farm Fresh Tomatoes', detail: '500 g · locally grown', price: 28, originalPrice: 36, category: 'vegetables', emoji: '🍅', image: image('photo-1546094096-0df4bcaaa337'), tag: 'Fresh today' },
+  { id: 'potatoes', name: 'Potatoes', detail: '1 kg · everyday essential', price: 34, originalPrice: 40, category: 'vegetables', emoji: '🥔', image: image('photo-1518977676601-b53f82aba655') },
+  { id: 'onions', name: 'Red Onions', detail: '1 kg · medium size', price: 39, category: 'vegetables', emoji: '🧅', image: image('photo-1508747703725-719777637510') },
+  { id: 'spinach', name: 'Baby Spinach', detail: '200 g · washed & ready', price: 35, originalPrice: 45, category: 'vegetables', emoji: '🥬', image: image('photo-1576045057995-568f588f82fb') },
+  { id: 'milk', name: 'Amul Taaza Milk', detail: '500 ml · toned milk', price: 29, category: 'dairy', emoji: '🥛', image: image('photo-1550583724-b2692b85b150'), tag: 'Daily pick' },
+  { id: 'curd', name: 'Mother Dairy Curd', detail: '400 g · creamy & fresh', price: 38, originalPrice: 45, category: 'dairy', emoji: '🥣', image: image('photo-1571212515416-fef01fc43637') },
+  { id: 'eggs', name: 'Farm Fresh Eggs', detail: '6 pcs · protein rich', price: 54, originalPrice: 62, category: 'dairy', emoji: '🥚', image: image('photo-1506976785307-8732e854ad03') },
+  { id: 'paneer', name: 'Malai Paneer', detail: '200 g · soft & fresh', price: 89, originalPrice: 105, category: 'dairy', emoji: '🧀', image: image('photo-1631452180519-c014fe946bc7') },
+  { id: 'chips', name: "Lay's Classic Chips", detail: '52 g · salted', price: 20, category: 'snacks', emoji: '🥔', image: image('photo-1566478989037-eec170784d0b'), tag: 'Popular' },
+  { id: 'biscuits', name: 'Good Day Cookies', detail: '120 g · cashew cookies', price: 35, originalPrice: 40, category: 'snacks', emoji: '🍪', image: image('photo-1558961363-fa8fdf82db35') },
+  { id: 'maggi', name: 'Maggi Masala Noodles', detail: 'Pack of 2 · 140 g', price: 28, category: 'snacks', emoji: '🍜', image: image('photo-1569718212165-3a8278d5f624') },
+  { id: 'chocolate', name: 'Dark Chocolate Bites', detail: '80 g · 55% cocoa', price: 99, originalPrice: 120, category: 'snacks', emoji: '🍫', image: image('photo-1606313564200-e75d5e30476c') },
+  { id: 'coke', name: 'Coca-Cola', detail: '750 ml · chilled', price: 40, category: 'beverages', emoji: '🥤', image: image('photo-1554866585-cd94860890b7') },
+  { id: 'juice', name: 'Real Orange Juice', detail: '1 L · no added colour', price: 110, originalPrice: 125, category: 'beverages', emoji: '🧃', image: image('photo-1600271886742-f049cd451bba') },
+  { id: 'water', name: 'Himalayan Water', detail: '1 L · natural mineral', price: 35, category: 'beverages', emoji: '💧', image: image('photo-1548839140-29a749e1cf4d') },
+  { id: 'bread', name: 'Harvest Brown Bread', detail: '400 g · whole wheat', price: 48, originalPrice: 55, category: 'bakery', emoji: '🍞', image: image('photo-1509440159596-0249088772ff'), tag: 'Baked today' },
+  { id: 'croissant', name: 'Butter Croissants', detail: 'Pack of 2 · flaky & soft', price: 79, category: 'bakery', emoji: '🥐', image: image('photo-1555507036-ab1f4038808a') },
+  { id: 'atta', name: 'Aashirvaad Atta', detail: '1 kg · whole wheat', price: 62, originalPrice: 68, category: 'household', emoji: '🌾', image: image('photo-1574323347407-f5e1ad6d020b') },
+  { id: 'rice', name: 'India Gate Basmati Rice', detail: '1 kg · classic', price: 119, category: 'household', emoji: '🍚', image: image('photo-1586201375761-83865001e31c') },
+  { id: 'soap', name: 'Gentle Hand Wash', detail: '250 ml · aloe vera', price: 89, originalPrice: 105, category: 'personal-care', emoji: '🧴', image: image('photo-1608248543803-ba4f8c70ae0b') },
+]
