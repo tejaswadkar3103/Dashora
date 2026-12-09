@@ -6,6 +6,8 @@
 
 This version is a frontend-only MVP for local demos. It uses a curated mock catalogue and browser storage; it does not connect to a backend, process payments, or schedule deliveries.
 
+The authentication feature is on the `userauth` branch.
+
 ## Technology
 
 - React and JavaScript
@@ -25,15 +27,18 @@ This version is a frontend-only MVP for local demos. It uses a curated mock cata
 - Cart contents preserved across refreshes
 - Validated demo checkout and order confirmation with a generated demo order ID
 - Clear messaging that orders, payments, and delivery are simulated
+- Local demo account registration, email/password sign-in, and sign-out
+- Editable profile name, phone, delivery address, and avatar colour
 
 ## Project structure
 
 ```text
 src/
   components/       Shared header, footer, product, category, and cart UI
-  context/          Cart state and localStorage persistence
+  context/          Cart and local demo-auth state
   data/             Product and category mock data
-  pages/            Home, checkout, and order confirmation pages
+  hooks/             Cart and auth context hooks
+  pages/            Storefront, auth, profile, checkout, and confirmation
   utils/            Currency formatting
   App.jsx           App routes and shared storefront layout
   index.css         Design system, component styles, responsive layouts
@@ -63,12 +68,14 @@ npm run lint
 
 - Product, location, and order data are local demo content.
 - Product photography and web fonts load from Unsplash and Google Fonts.
-- Cart state is local to this browser; profile, inventory, fulfillment, and order history are not implemented.
+- Demo accounts and sessions are stored in this browser. Passwords are PBKDF2-hashed, but all client-side storage can be inspected or changed by the browser user; this is not production authentication.
+- There is no email verification, password reset, server-side session, account recovery, or cross-device account sync. Do not use a real password.
+- Inventory, fulfillment, and order history are not implemented.
 - Checkout validates details but never contacts a delivery service or payment provider.
 
 ## Future roadmap
 
-Keep future feature work on separate branches: authentication/profile, backend APIs and database, admin and inventory management, order tracking, payment integration, recommendations, and delivery-partner workflows.
+Keep future feature work on separate branches: production authentication and backend APIs/database, admin and inventory management, order tracking, payment integration, recommendations, and delivery-partner workflows.
 
 Suggested branch names:
 

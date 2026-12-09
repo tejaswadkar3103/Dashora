@@ -2,12 +2,15 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Clock3, MapPin, Search, ShoppingBag, UserRound, X } from 'lucide-react'
 import { useCart } from '../hooks/useCart'
+import { useAuth } from '../hooks/useAuth'
+import { getInitials } from '../utils/getInitials'
 import BrandMark from './BrandMark'
 
 const locations = ['Indiranagar, Bengaluru', 'Koramangala, Bengaluru', 'HSR Layout, Bengaluru']
 
 export default function Header({ onOpenCart, search, onSearch }) {
   const { count } = useCart()
+  const { user, signOut } = useAuth()
   const [location, setLocation] = useState(locations[0])
   const [locationOpen, setLocationOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
@@ -16,6 +19,11 @@ export default function Header({ onOpenCart, search, onSearch }) {
   function changeSearch(value) {
     onSearch(value)
     if (value.trim()) navigate('/')
+  }
+
+  function handleSignOut() {
+    signOut()
+    setProfileOpen(false)
   }
 
   return (
@@ -49,10 +57,27 @@ export default function Header({ onOpenCart, search, onSearch }) {
         <div className="header-actions">
           <div className="delivery-time"><Clock3 size={17} /><span><b>10 min</b><small>delivery</small></span></div>
           <div className="profile-wrap">
-            <button className="icon-button profile-button" onClick={() => setProfileOpen(!profileOpen)} aria-label="Demo profile">
-              <UserRound size={20} />
+            <button className="icon-button profile-button" onClick={() => setProfileOpen(!profileOpen)} aria-label={user ? `Account menu for ${user.name}` : 'Open account menu'} aria-expanded={profileOpen}>
+              {user ? <span className={`header-avatar avatar-${user.avatarColor || 'lime'}`}>{getInitials(user.name)}</span> : <UserRound size={20} />}
             </button>
-            {profileOpen && <div className="header-popover profile-popover"><strong>Your Dashora</strong><span>Profile features are coming in a future version.</span></div>}
+            {profileOpen && (
+              <div className="header-popover profile-popover">
+                <strong>{user ? user.name : 'Welcome to Dashora'}</strong>
+                {user ? (
+                  <>
+                    <span>{user.email}</span>
+                    <Link to="/profile" onClick={() => setProfileOpen(false)}>My profile</Link>
+                    <button onClick={handleSignOut}>Sign out</button>
+                  </>
+                ) : (
+                  <>
+                    <span>Sign in or create an account to save your details.</span>
+                    <Link to="/signin" onClick={() => setProfileOpen(false)}>Sign in</Link>
+                    <Link to="/signup" onClick={() => setProfileOpen(false)}>Create account</Link>
+                  </>
+                )}
+              </div>
+            )}
           </div>
           <button className="cart-button" onClick={onOpenCart} aria-label={`Open cart, ${count} items`}>
             <ShoppingBag size={19} /><span className="cart-button-label">Cart</span>
