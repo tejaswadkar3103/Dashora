@@ -1,9 +1,11 @@
 import { SearchX } from 'lucide-react'
 import { categories } from '../data/categories'
-import { products } from '../data/products'
+import { useCatalog } from '../hooks/useCatalog'
 import ProductCard from './ProductCard'
+import './catalog.css'
 
 export default function ProductSection({ search, selectedCategory, onClear }) {
+  const { products, error } = useCatalog()
   const query = search.trim().toLowerCase()
   const filtered = products.filter((product) => {
     const matchesCategory = selectedCategory === 'all' || product.category === selectedCategory
@@ -14,6 +16,7 @@ export default function ProductSection({ search, selectedCategory, onClear }) {
 
   return (
     <section className="product-section section-wrap" id="shop">
+      {error && <p className="catalog-error" role="status">Live catalogue unavailable: {error} Showing the demo catalogue.</p>}
       <div className="section-heading products-heading">
         <div>
           <span className="eyebrow">{search ? 'YOUR SEARCH, DELIVERED' : 'THE NEIGHBOURHOOD FAVOURITES'}</span>

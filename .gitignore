@@ -11,6 +11,8 @@ node_modules
 dist
 dist-ssr
 *.local
+backend/data/store.json
+backend/data/store.json.*.tmp
 
 # Editor directories and files
 .vscode/*

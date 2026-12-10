@@ -2,15 +2,18 @@ import { useState } from 'react'
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock3, ShieldCheck, ShoppingBag } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useCart } from '../hooks/useCart'
-import { products } from '../data/products'
+import { useCatalog } from '../hooks/useCatalog'
+import { apiRequest, sendJson } from '../api/client'
 import { formatCurrency } from '../utils/formatCurrency'
 
 export default function Checkout() {
   const { items, subtotal, deliveryFee, total, clearCart } = useCart()
+  const { products } = useCatalog()
   const navigate = useNavigate()
   const [form, setForm] = useState({ name: '', phone: '', address: '' })
   const [errors, setErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
 
   if (items.length === 0) {
     return (
@@ -30,7 +33,7 @@ export default function Checkout() {
     setErrors({ ...errors, [event.target.name]: '' })
   }
 
-  function placeOrder(event) {
+  async function placeOrder(event) {
     event.preventDefault()
     const nextErrors = {}
     if (!form.name.trim()) nextErrors.name = 'Please enter your name.'
@@ -40,17 +43,18 @@ export default function Checkout() {
     if (Object.keys(nextErrors).length) return
 
     setSubmitting(true)
-    const order = {
-      id: `DA-${Date.now().toString().slice(-7)}`,
-      name: form.name.trim(),
-      items: items.map((item) => ({ ...item })),
-      total,
-      placedAt: new Date().toISOString(),
-    }
-    window.setTimeout(() => {
+    setSubmitError('')
+    try {
+      const order = await apiRequest('/orders', sendJson('POST', {
+        customer: { name: form.name.trim(), phone: form.phone.trim(), address: form.address.trim() },
+        items,
+      }))
       clearCart()
       navigate('/order-confirmation', { state: { order } })
-    }, 500)
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Unable to place your demo order.')
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -64,6 +68,7 @@ export default function Checkout() {
             <label className="form-field">Mobile number<div className={`phone-input${errors.phone ? ' has-error' : ''}`}><span>🇮🇳 +91</span><input name="phone" type="tel" inputMode="numeric" value={form.phone} onChange={updateField} autoComplete="tel-national" placeholder="98765 43210" maxLength={12} /></div>{errors.phone && <span className="field-error">{errors.phone}</span>}</label>
             <label className="form-field">Delivery address<textarea name="address" value={form.address} onChange={updateField} autoComplete="street-address" rows="3" placeholder="House / flat, street, area, Bengaluru" />{errors.address && <span className="field-error">{errors.address}</span>}</label>
             <div className="demo-callout"><CheckCircle2 size={17} /><span><b>Demo experience</b><small>No payment will be taken and nothing will be delivered.</small></span></div>
+            {submitError && <p className="auth-message" role="alert">{submitError}</p>}
             <button className="button button-dark place-order-button" type="submit" disabled={submitting}>{submitting ? 'Preparing your demo order…' : <>Place demo order <ArrowRight size={17} /></>}</button>
           </form>
         </section>

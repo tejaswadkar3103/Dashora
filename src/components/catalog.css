@@ -1,0 +1,3 @@
+.catalog-error { margin: 0 0 18px; padding: 11px 13px; color: #82552b; background: #fff3df; border: 1px solid #f1dfbf; border-radius: 9px; font-size: 10px; }
+.add-button:disabled { color: #898795; background: #e7e5e0; cursor: not-allowed; }
+.add-button:disabled:hover { transform: none; }

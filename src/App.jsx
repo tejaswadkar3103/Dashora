@@ -10,6 +10,8 @@ import { CartProvider } from './context/CartContext'
 import AuthPage from './pages/AuthPage'
 import ProfilePage from './pages/ProfilePage'
 import { AuthProvider } from './context/AuthContext'
+import AdminDashboard from './pages/AdminDashboard'
+import { CatalogProvider } from './context/CatalogContext'
 import './index.css'
 
 function Storefront() {
@@ -18,20 +20,23 @@ function Storefront() {
 
   return (
     <AuthProvider>
-      <CartProvider>
-        <Header onOpenCart={() => setCartOpen(true)} search={search} onSearch={setSearch} />
-        <Routes>
-          <Route path="/" element={<Home search={search} onSearch={setSearch} />} />
-          <Route path="/checkout" element={<Checkout />} />
-          <Route path="/order-confirmation" element={<OrderConfirmation />} />
-          <Route path="/signin" element={<AuthPage mode="signin" />} />
-          <Route path="/signup" element={<AuthPage mode="register" />} />
-          <Route path="/profile" element={<ProfilePage />} />
-          <Route path="*" element={<Home search={search} onSearch={setSearch} />} />
-        </Routes>
-        <Footer />
-        <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
-      </CartProvider>
+      <CatalogProvider>
+        <CartProvider>
+          <Header onOpenCart={() => setCartOpen(true)} search={search} onSearch={setSearch} />
+          <Routes>
+            <Route path="/" element={<Home search={search} onSearch={setSearch} />} />
+            <Route path="/checkout" element={<Checkout />} />
+            <Route path="/order-confirmation" element={<OrderConfirmation />} />
+            <Route path="/signin" element={<AuthPage mode="signin" />} />
+            <Route path="/signup" element={<AuthPage mode="register" />} />
+            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="*" element={<Home search={search} onSearch={setSearch} />} />
+          </Routes>
+          <Footer />
+          <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
+        </CartProvider>
+      </CatalogProvider>
     </AuthProvider>
   )
 }

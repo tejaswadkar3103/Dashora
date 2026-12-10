@@ -2,11 +2,12 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useCart } from '../hooks/useCart'
-import { products } from '../data/products'
+import { useCatalog } from '../hooks/useCatalog'
 import { formatCurrency } from '../utils/formatCurrency'
 
 export default function CartDrawer({ open, onClose }) {
   const { items, subtotal, deliveryFee, total, updateQuantity, removeItem } = useCart()
+  const { products } = useCatalog()
 
   return (
     <AnimatePresence>

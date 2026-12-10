@@ -67,6 +67,7 @@ export default function Header({ onOpenCart, search, onSearch }) {
                   <>
                     <span>{user.email}</span>
                     <Link to="/profile" onClick={() => setProfileOpen(false)}>My profile</Link>
+                    <Link to="/admin" onClick={() => setProfileOpen(false)}>Admin dashboard</Link>
                     <button onClick={handleSignOut}>Sign out</button>
                   </>
                 ) : (
@@ -74,6 +75,7 @@ export default function Header({ onOpenCart, search, onSearch }) {
                     <span>Sign in or create an account to save your details.</span>
                     <Link to="/signin" onClick={() => setProfileOpen(false)}>Sign in</Link>
                     <Link to="/signup" onClick={() => setProfileOpen(false)}>Create account</Link>
+                    <Link to="/admin" onClick={() => setProfileOpen(false)}>Admin dashboard</Link>
                   </>
                 )}
               </div>

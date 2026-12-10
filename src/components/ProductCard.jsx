@@ -7,8 +7,10 @@ export default function ProductCard({ product, index = 0 }) {
   const { items, addItem } = useCart()
   const [added, setAdded] = useState(false)
   const quantity = items.find((item) => item.id === product.id)?.quantity || 0
+  const outOfStock = product.stock === 0
 
   function handleAdd() {
+    if (outOfStock) return
     addItem(product.id)
     setAdded(true)
     window.setTimeout(() => setAdded(false), 700)
@@ -28,8 +30,8 @@ export default function ProductCard({ product, index = 0 }) {
         <p>{product.detail}</p>
         <div className="product-buy-row">
           <span className="product-price">{formatCurrency(product.price)}{product.originalPrice && <del>{formatCurrency(product.originalPrice)}</del>}</span>
-          <button className={`add-button${added ? ' just-added' : ''}`} onClick={handleAdd} aria-label={`Add ${product.name} to cart`}>
-            {added ? <Check size={17} /> : <Plus size={17} />}{added ? 'Added' : 'Add'}
+          <button className={`add-button${added ? ' just-added' : ''}`} onClick={handleAdd} disabled={outOfStock} aria-label={outOfStock ? `${product.name} is out of stock` : `Add ${product.name} to cart`}>
+            {outOfStock ? 'Sold out' : added ? <><Check size={17} />Added</> : <><Plus size={17} />Add</>}
           </button>
         </div>
       </div>
